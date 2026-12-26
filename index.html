@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barcode Validator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffcc00">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Barcode Validator</h1><p>GS1 check for 1D and 2D codes</p></header>
+<main>
+  <div id="reader"></div>
+  <button id="scan">Scan barcode</button>
+  <section id="result" aria-live="polite"></section>
+  <form id="manual">
+    <label for="code">Or type a code</label>
+    <div><input id="code" autocomplete="off" autocapitalize="off"><button>Check</button></div>
+  </form>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script src="validator.js"></script>
+<script src="gs1.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
