@@ -58,3 +58,22 @@ $('manual').addEventListener('submit', event => {
   show($('code').value.trim());
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+
+let torch = null, lit = false;
+
+async function setLight(on) {
+  await torch.apply(on);
+  lit = on;
+  $('torch').textContent = on ? 'Light off' : 'Light on';
+}
+
+$('torch').addEventListener('click', () => setLight(!lit).catch(() => {}));
+
+new MutationObserver(() => {
+  const open = $('scan').textContent === 'Close camera';
+  torch = open && scanner
+    ? scanner.getRunningTrackCameraCapabilities().torchFeature() : null;
+  $('torch').hidden = !torch?.isSupported();
+  lit = false;
+  $('torch').textContent = 'Light on';
+}).observe($('scan'), { childList: true });
